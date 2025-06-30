@@ -1,10 +1,11 @@
 import React from 'react';
+import Banner from '../Components/Banner';
+
 
 const Home = () => {
     return (
         <div>
-            home
-            <h2>hgkjgjhgg</h2>
+           <Banner></Banner>
         </div>
     );
 };
