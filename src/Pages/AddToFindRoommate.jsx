@@ -1,10 +1,11 @@
 
-import React, { useContext } from 'react';
+import React, { use } from 'react';
 import friendsPic from "../assets/add-to-bg.jpg";
 import { AuthContext } from '../Provider/AuthProvider';
+import Swal from 'sweetalert2';
 
 const AddToFindRoommate = () => {
-    const { user } = useContext(AuthContext);
+    const { user } = use(AuthContext);
 
     const handleAddRoommate = e => {
         e.preventDefault();
@@ -27,7 +28,20 @@ const AddToFindRoommate = () => {
         })
             .then(res => res.json())
             .then(data => {
-                console.log(' Saved to server:', data);
+                if (data.insertedId) {
+
+                    Swal.fire({
+                        position: "center",
+                        icon: "success",
+                        title: "Roommate listing added successfully!",
+                        showConfirmButton: false,
+                        timer: 1500
+                    });
+
+                    
+                     form.reset()
+                }
+         
             });
     };
 
@@ -36,7 +50,7 @@ const AddToFindRoommate = () => {
             <div className="flex relative justify-center min-h-screen items-center bg-cover bg-center py-36"
                 style={{ backgroundImage: `url(${friendsPic})` }}>
                 <div className="absolute inset-0 z-0" style={{ backgroundColor: 'rgba(0, 0, 0, 0.3)' }}></div>
-                <div className="bg-opacity-10 py-12 backdrop-blur-2xl border z-10 border-white border-opacity-30 rounded-lg p-6 w-full max-w-4xl shadow-2xl">
+                <div className="bg-opacity-10 py-12 backdrop-blur-2xl border z-10 border-white  rounded-lg p-6 w-full max-w-4xl shadow-2xl">
 
                     <h2 className="text-2xl lg:text-4xl font-bold text-center py-5 text-white">Add Roommate Listing</h2>
 
@@ -103,7 +117,7 @@ const AddToFindRoommate = () => {
                         </div>
 
                         <div className="">
-                            <label className="block">Social / LinkedIn Profile</label>
+                            <label className="block">Contact Social</label>
                             <input name="contactSocial" type="url" placeholder="https://linkedin.com/in/yourname"
                                 className="w-full border border-white bg-transparent p-3 rounded-md placeholder-gray-400" />
                         </div>
@@ -114,7 +128,7 @@ const AddToFindRoommate = () => {
                                 className="w-full border border-white bg-transparent p-3 rounded-md placeholder-gray-400" />
                         </div>
 
-                        
+
 
                         {/* --- Description --- */}
                         <div className="md:col-span-2">

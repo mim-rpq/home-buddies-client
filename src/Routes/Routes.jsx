@@ -8,6 +8,7 @@ import MyListings from "../Pages/MyListings";
 import AuthLayouts from "../Layouts/AuthLayouts";
 import SignUp from "../Pages/SignUp";
 import Login from "../Pages/Login";
+import RoommatesDetails from "../Pages/RoommatesDetails";
 
 const router = createBrowserRouter([
     {
@@ -16,7 +17,8 @@ const router = createBrowserRouter([
         children: [
             {
                 index: true,
-                Component: Home
+                Component: Home,
+                loader:()=> fetch('http://localhost:8000/roommates')
 
             },
             {
@@ -25,7 +27,15 @@ const router = createBrowserRouter([
             },
             {
                 path: '/browseListing',
-                Component: BrowseListing
+                Component: BrowseListing,
+                loader:()=> fetch('http://localhost:8000/roommates/all')
+            },
+
+            {
+                path:"/roommates/:id",
+                loader: ({ params }) => fetch(`http://localhost:8000/roommates/${params.id}`),
+                Component:RoommatesDetails
+
             },
             {
                 path: '/myListing',
