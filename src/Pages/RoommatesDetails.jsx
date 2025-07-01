@@ -1,12 +1,14 @@
-import React, { use, useState } from 'react';
-import { useLoaderData } from 'react-router';
+import React, { use, useEffect, useState } from 'react';
+import { useLoaderData, useNavigate } from 'react-router';
 import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaFacebook, FaClock, FaHeart } from "react-icons/fa";
 import { AuthContext } from '../Provider/AuthProvider';
-import { AiFillLike, AiOutlineLike } from 'react-icons/ai';
+import {  AiOutlineLike } from 'react-icons/ai';
+import { toast } from 'react-toastify';
 
 const RoommatesDetails = () => {
     const roommate = useLoaderData();
     const { user } = use(AuthContext);
+    const navigate = useNavigate();
 
     const {
         _id,
@@ -28,10 +30,15 @@ const RoommatesDetails = () => {
 
     const [likeCount, setLikeCount] = useState(initialLikeCount);
     const [showPhone, setShowPhone] = useState(false);
+    useEffect(() => {
+        if (!user) {
+            navigate('/auth/login')
+        }
+    }, [user, navigate])
 
     const handleLike = () => {
         if (user?.email === userEmail) {
-            alert("You can't like your own post!");
+            toast.error("You can't like your own post!");
             return;
         }
 
@@ -44,14 +51,11 @@ const RoommatesDetails = () => {
             headers: { 'content-Type': 'application/json' },
             body: JSON.stringify({ likeCount: newLikeCount })
         })
-        .then(data=>{
-            console.log(data);
-        })
-        .catch(console.error);
+       .catch(console.error);
     };
 
     return (
-        <div className="max-w-4xl mx-auto my-20 px-6">
+        <div className="max-w-4xl mx-auto my-32 px-6">
             <div className="bg-white shadow-lg rounded-xl p-8 border border-gray-200">
                 <div className='flex items-center justify-between my-8'>
                     <h2 className="text-3xl font-bold mb-4 text-gray-800">{title}</h2>
@@ -90,7 +94,7 @@ const RoommatesDetails = () => {
                         className=" rounded transition"
                         onClick={handleLike}
                     >
-                    <AiOutlineLike className='hover:text-blue-500 hover:scale-90' size={27} />
+                        <AiOutlineLike className='hover:text-blue-500 hover:scale-90' size={27} />
                     </button>
                 </div>
 

@@ -9,6 +9,8 @@ import AuthLayouts from "../Layouts/AuthLayouts";
 import SignUp from "../Pages/SignUp";
 import Login from "../Pages/Login";
 import RoommatesDetails from "../Pages/RoommatesDetails";
+import PrivateRoute from "../Provider/PrivateRoute";
+import Spinner from "../Components/Spinner";
 
 const router = createBrowserRouter([
     {
@@ -18,7 +20,9 @@ const router = createBrowserRouter([
             {
                 index: true,
                 Component: Home,
-                loader:()=> fetch('http://localhost:8000/roommates')
+                loader:()=> fetch('http://localhost:8000/roommates'),
+                hydrateFallbackElement:<Spinner></Spinner>
+
 
             },
             {
@@ -27,19 +31,27 @@ const router = createBrowserRouter([
             },
             {
                 path: '/browseListing',
-                Component: BrowseListing,
-                loader:()=> fetch('http://localhost:8000/roommates/all')
+                loader:()=> fetch('http://localhost:8000/roommates/all'),
+                hydrateFallbackElement:<Spinner></Spinner>,
+                element:<PrivateRoute>
+                    <BrowseListing></BrowseListing>
+                </PrivateRoute>
             },
 
             {
                 path:"/roommates/:id",
                 loader: ({ params }) => fetch(`http://localhost:8000/roommates/${params.id}`),
-                Component:RoommatesDetails
+                hydrateFallbackElement: <Spinner></Spinner>,
+                element: <PrivateRoute>
+                    <RoommatesDetails></RoommatesDetails>
+                </PrivateRoute>
 
             },
             {
                 path: '/myListing',
-                Component: MyListings
+                element:<PrivateRoute>
+                    <MyListings></MyListings>
+                </PrivateRoute>
             }
         ]
     },
