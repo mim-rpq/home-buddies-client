@@ -3,7 +3,7 @@ import Banner from '../Components/Banner';
 import { useLoaderData } from 'react-router';
 import FeaturedRoommates from '../Components/FeaturedRoommates';
 import Count from '../Components/Count';
-import group from '../assets/group.jpg'
+import group from '../assets/group-r.jpg'
 
 
 const Home = () => {
@@ -17,14 +17,16 @@ const Home = () => {
                     featuredRoommates.map(fRoommate => <FeaturedRoommates key={fRoommate._id} fRoommate={fRoommate}></FeaturedRoommates>)
                 }
             </div>
-            <div className='h-[200px] '>
+            <div className='relative min-h-[500px] my-32'>
                 <div style={{
-                    backgroundImage: `url(${group})`,
+                    backgroundImage: `linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.3), transparent),url(${group})`,
                     backgroundSize: 'cover',
-                    backgroundPosition: 'center',
-                    minHeight: '400px'
-                }} className=''>
-                    <Count></Count>
+                    backgroundPosition: 'bottom',
+                    backgroundRepeat:"no-repeat"
+                }} className='w-full h-full absolute inset-0 z-0'>
+                    <div className='relative z-10 '>
+                        <Count></Count>
+                    </div>
                 </div>
             </div>
         </div>

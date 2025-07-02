@@ -32,20 +32,29 @@ const Count = () => {
     }, [inView])
     return (
         <div ref={inViewRef} className=''>
-            <div className='flex h-[400px] justify-around items-center'>
-                {stats.map((item, index) => (
-                    <div key={index} className="  space-y-2 xl:w-[300px] text-center border-r-4 text-white border-gray-400">
-                    <img src={item.img} alt={item.label} className="mx-auto h-[100px] w-[100px]" />
-                    <h1 className="text-5xl font-bold">
-                        {startCount ? (
-                            <CountUp end={item.count} duration={3} />
-                        ) : (
-                            0
-                        )}
-                        +
-                    </h1>
-                    <p className="text-gray-100">{item.label}</p>
-                </div>))}
+            <div className=' h-[500px] flex flex-col  justify-center items-stretch'>
+                <div className='text-center mb-20 text-white'>
+                    <h2 className="text-4xl font-bold ">Why People Trust HomeBuddies </h2>
+                </div>
+                <div className='flex justify-around items-center'>
+                    {stats.map((item, index) => (
+                        <div key={index} className="  space-y-2 xl:w-[300px] text-center border-r-4 text-white border-gray-400">
+                            <img src={item.img} alt={item.label} className="mx-auto h-[100px] w-[100px]" />
+                            <h1 className="text-5xl font-bold">
+                                {startCount ? (
+                                    <CountUp end={item.count} duration={3} />
+                                ) : (
+                                    0
+                                )}
+                                +
+                            </h1>
+                            <p className="text-gray-100">{item.label}</p>
+                        </div>))}
+                </div>
+
+                <div className='flex justify-center mt-14'>
+                    <button className='btn w-fit  text-white'>More info</button>
+                </div>
             </div>
         </div>
     );
