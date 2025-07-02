@@ -14,7 +14,7 @@ const FeaturedRoommates = ({ fRoommate }) => {
     } = fRoommate;
 
     return (
-        <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-all">
+        <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-2xl hover:shadow-md transition-all">
             {/* Title */}
             <h3 className="text-lg font-bold text-gray-800 mb-2">{title}</h3>
 

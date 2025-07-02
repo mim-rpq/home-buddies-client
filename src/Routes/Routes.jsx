@@ -27,15 +27,17 @@ const router = createBrowserRouter([
             },
             {
                 path: '/addToFindRoommates',
-                Component: AddToFindRoommate
+                element:<PrivateRoute>
+                    <AddToFindRoommate></AddToFindRoommate>
+                </PrivateRoute>
+
             },
             {
                 path: '/browseListing',
                 loader:()=> fetch('http://localhost:8000/roommates/all'),
                 hydrateFallbackElement:<Spinner></Spinner>,
-                element:<PrivateRoute>
-                    <BrowseListing></BrowseListing>
-                </PrivateRoute>
+                element:<BrowseListing></BrowseListing>
+                
             },
 
             {
