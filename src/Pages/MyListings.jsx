@@ -2,6 +2,7 @@ import React, { use, useEffect, useState } from 'react';
 import { AuthContext } from '../Provider/AuthProvider';
 import { FaMapMarkerAlt, FaMoneyBillWave, FaUserFriends } from 'react-icons/fa';
 import { MdDeleteForever, MdModeEdit } from 'react-icons/md';
+import Swal from 'sweetalert2';
 
 
 const MyListings = () => {
@@ -17,9 +18,45 @@ const MyListings = () => {
                 .then(data => setMyListings(data))
         }
     }, [user])
+
+    const handleDelete = (_id) => {
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, delete it!"
+        }).then((result) => {
+            if (result.isConfirmed) {
+
+
+                fetch(`http://localhost:8000/roommates/${_id}`,{
+                    method:'DELETE'
+                })
+                .then(res=> res.json())
+                .then(data=>{
+                    if(data.deletedCount){
+                         Swal.fire({
+                    title: "Deleted!",
+                    text: "Your file has been deleted.",
+                    icon: "success"
+                });
+                    }
+
+                    const listingAfterDelete =  myListings.filter(item => item._id !== _id);
+                    setMyListings(listingAfterDelete)
+                })
+               
+            }
+        });
+
+
+    }
     return (
         <div
-         
+
             className="p-10 py-20 ">
             <div className='max-w-7xl mx-auto bg-blue-50 p-8 rounded-md shadow-2xl'>
                 <h2 className="text-3xl font-bold  text-center mb-8">My Listings</h2>
@@ -40,7 +77,7 @@ const MyListings = () => {
                                 <td className="border p-2">${item.rentAmount}</td>
                                 <td className="border p-2 flex justify-center items-center">
                                     <button className="p-2  rounded-sm bg-yellow-500 hover:scale-95 transition hover:bg-white  text-white mr-2"><MdModeEdit className='hover:text-yellow-600 text-lg' /></button>
-                                    <button className="p-1 bg-red-600 hover:bg-white  text-primary rounded-sm"><MdDeleteForever className='hover:text-red-600 text-white' size={25}  /></button>
+                                    <button onClick={() => handleDelete(item._id)} className="p-1 bg-red-600 hover:bg-white  text-primary rounded-sm"><MdDeleteForever className='hover:text-red-600 text-white' size={25} /></button>
                                 </td>
                             </tr>
                         ))}
