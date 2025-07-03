@@ -1,6 +1,6 @@
 import React, { use, useEffect, useState } from 'react';
 import { useLoaderData, useNavigate } from 'react-router';
-import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaFacebook, FaClock, FaHeart } from "react-icons/fa";
+import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaClock, FaShareAlt } from "react-icons/fa";
 import { AuthContext } from '../Provider/AuthProvider';
 import {  AiOutlineLike } from 'react-icons/ai';
 import { toast } from 'react-toastify';
@@ -108,7 +108,7 @@ const RoommatesDetails = () => {
                         )}
                         {contactSocial && (
                             <p className="flex items-center gap-2">
-                                <FaFacebook className='text-blue-600' /> <a href={contactSocial} target="_blank" rel=" " className="text-blue-600 underline">View Profile</a>
+                                <FaShareAlt className='text-blue-600' /> <a href={contactSocial} target="_blank" rel=" " className="text-blue-600 underline">View Profile</a>
                             </p>
                         )}
                         {contactTime && (

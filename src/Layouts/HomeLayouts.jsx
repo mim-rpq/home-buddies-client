@@ -9,7 +9,7 @@ const HomeLayouts = () => {
             <header>
                 <Header></Header>
             </header>
-            <main className='min-h-[calc(100vh-380px)] lg:mt-24  '>
+            <main className='min-h-[calc(100vh-380px)]  lg:mt-24  '>
                 <Outlet></Outlet>
             </main>
             <footer>

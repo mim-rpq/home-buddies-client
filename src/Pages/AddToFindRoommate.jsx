@@ -17,7 +17,7 @@ const AddToFindRoommate = () => {
         if (user?.displayName) formData.set("userName", user.displayName);
 
         const newRoommate = Object.fromEntries(formData.entries());
-        console.log("Submitted Data:", newRoommate);
+        // console.log("Submitted Data:", newRoommate);
 
         fetch('http://localhost:8000/roommates', {
             method: 'POST',
