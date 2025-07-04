@@ -11,6 +11,7 @@ import Login from "../Pages/Login";
 import RoommatesDetails from "../Pages/RoommatesDetails";
 import PrivateRoute from "../Provider/PrivateRoute";
 import Spinner from "../Components/Spinner";
+import UpdateListing from "../Components/UpdateListing";
 
 const router = createBrowserRouter([
     {
@@ -20,28 +21,34 @@ const router = createBrowserRouter([
             {
                 index: true,
                 Component: Home,
-                loader:()=> fetch('http://localhost:8000/roommates'),
-                hydrateFallbackElement:<Spinner></Spinner>
+                loader: () => fetch('http://localhost:8000/roommates'),
+                hydrateFallbackElement: <Spinner></Spinner>
 
 
             },
             {
                 path: '/addToFindRoommates',
-                element:<PrivateRoute>
+                element: <PrivateRoute>
                     <AddToFindRoommate></AddToFindRoommate>
                 </PrivateRoute>
 
             },
             {
                 path: '/browseListing',
-                loader:()=> fetch('http://localhost:8000/roommates/all'),
-                hydrateFallbackElement:<Spinner></Spinner>,
-                element:<BrowseListing></BrowseListing>
-                
+                loader: () => fetch('http://localhost:8000/roommates/all'),
+                hydrateFallbackElement: <Spinner></Spinner>,
+                element: <BrowseListing></BrowseListing>
+
+            },
+            {
+                path: '/myListing',
+                element: <PrivateRoute>
+                    <MyListings></MyListings>
+                </PrivateRoute>
             },
 
             {
-                path:"/roommates/:id",
+                path: "/roommates/:id",
                 loader: ({ params }) => fetch(`http://localhost:8000/roommates/${params.id}`),
                 hydrateFallbackElement: <Spinner></Spinner>,
                 element: <PrivateRoute>
@@ -50,10 +57,9 @@ const router = createBrowserRouter([
 
             },
             {
-                path: '/myListing',
-                element:<PrivateRoute>
-                    <MyListings></MyListings>
-                </PrivateRoute>
+                path: '/updateListing/:id',
+                element: <UpdateListing></UpdateListing>,
+                loader:({params})=> fetch(`http://localhost:8000/roommates/${params.id}`)
             }
         ]
     },

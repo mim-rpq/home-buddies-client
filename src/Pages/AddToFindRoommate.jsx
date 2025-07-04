@@ -154,7 +154,7 @@ const AddToFindRoommate = () => {
                         <div className="md:col-span-2 text-center mt-4">
                             <button type="submit"
                                 className="btn bg-primary w-full text-white px-6 py-2 rounded hover:bg-cyan-900">
-                                Add
+                                Add Listing
                             </button>
                         </div>
 

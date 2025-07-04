@@ -3,6 +3,7 @@ import { AuthContext } from '../Provider/AuthProvider';
 import { FaMapMarkerAlt, FaMoneyBillWave, FaUserFriends } from 'react-icons/fa';
 import { MdDeleteForever, MdModeEdit } from 'react-icons/md';
 import Swal from 'sweetalert2';
+import { Link } from 'react-router';
 
 
 const MyListings = () => {
@@ -32,23 +33,23 @@ const MyListings = () => {
             if (result.isConfirmed) {
 
 
-                fetch(`http://localhost:8000/roommates/${_id}`,{
-                    method:'DELETE'
+                fetch(`http://localhost:8000/roommates/${_id}`, {
+                    method: 'DELETE'
                 })
-                .then(res=> res.json())
-                .then(data=>{
-                    if(data.deletedCount){
-                         Swal.fire({
-                    title: "Deleted!",
-                    text: "Your file has been deleted.",
-                    icon: "success"
-                });
-                    }
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.deletedCount) {
+                            Swal.fire({
+                                title: "Deleted!",
+                                text: "Your listing has been deleted.",
+                                icon: "success"
+                            });
+                        }
 
-                    const listingAfterDelete =  myListings.filter(item => item._id !== _id);
-                    setMyListings(listingAfterDelete)
-                })
-               
+                        const listingAfterDelete = myListings.filter(item => item._id !== _id);
+                        setMyListings(listingAfterDelete)
+                    })
+
             }
         });
 
@@ -76,7 +77,9 @@ const MyListings = () => {
                                 <td className="border p-2">{item.location}</td>
                                 <td className="border p-2">${item.rentAmount}</td>
                                 <td className="border p-2 flex justify-center items-center">
-                                    <button className="p-2  rounded-sm bg-yellow-500 hover:scale-95 transition hover:bg-white  text-white mr-2"><MdModeEdit className='hover:text-yellow-600 text-lg' /></button>
+                                    <Link to={`/updateListing/${item._id}`}>
+                                        <button className="p-2  rounded-sm bg-yellow-500 hover:scale-95 transition hover:bg-white  text-white mr-2"><MdModeEdit className='hover:text-yellow-600 text-lg' /></button>
+                                    </Link>
                                     <button onClick={() => handleDelete(item._id)} className="p-1 bg-red-600 hover:bg-white  text-primary rounded-sm"><MdDeleteForever className='hover:text-red-600 text-white' size={25} /></button>
                                 </td>
                             </tr>
