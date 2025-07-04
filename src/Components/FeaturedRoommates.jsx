@@ -17,7 +17,7 @@ const FeaturedRoommates = ({ fRoommate }) => {
 
 
     return (
-        <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-2xl hover:shadow-md transition-all">
+        <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-2xl hover:bg-blue-50 hover:shadow-md transition-all">
             {/* Title */}
             <h3 className="text-lg font-bold text-gray-800 mb-2">{title}</h3>
 
@@ -44,7 +44,7 @@ const FeaturedRoommates = ({ fRoommate }) => {
             
             <div className="mt-4">
                 <Link to={`/roommates/${_id}`}>
-                    <button className="w-full bg-primary text-white py-2 rounded-lg text-sm font-semibold hover:bg-base-200 transition">
+                    <button className="w-full cursor-pointer bg-gradient-to-r from-primary to-blue-300 text-white py-2 rounded-lg text-sm font-semibold hover:bg-base-200 transition">
                         View More
                     </button>
                 </Link>

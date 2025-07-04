@@ -56,10 +56,10 @@ const RoommatesDetails = () => {
 
     return (
         <div className='bg-blue-50'>
-            <div className="max-w-4xl mx-auto my-32 bg-blue-100 py-6 px-6">
+            <div className="max-w-4xl mx-auto my-24 bg-blue-100 py-6 px-6">
                 <div className="bg-white shadow-lg rounded-xl p-8 border border-gray-200">
                     <div className='flex items-center justify-between my-8'>
-                        <h2 className="text-3xl font-bold mb-4 text-gray-800">{title}</h2>
+                        <h2 className="text-3xl w-1/2 font-bold mb-4 text-gray-800">{title}</h2>
 
                         <p className="text-md flex items-center text-gray-600 mb-4">
                             <AiOutlineLike size={27} className=" text-blue-500 mr-2" />

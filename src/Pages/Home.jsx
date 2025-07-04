@@ -13,12 +13,15 @@ const Home = () => {
     return (
         <div>
             <Banner></Banner>
-            <div className='px-16 grid py-20 bg-gray-100 md:gap-6 sm:grid-cols-2 lg:grid-cols-3'>
-                {
-                    featuredRoommates.map(fRoommate => <FeaturedRoommates key={fRoommate._id} fRoommate={fRoommate}></FeaturedRoommates>)
-                }
+            <div className='py-20 bg-gray-100 '>
+                <h2 className='text-primary text-center mb-16 font-bold md:text-4xl'>Featured Roommate</h2>
+                <div className='px-16 grid md:gap-6 sm:grid-cols-2 lg:grid-cols-3'>
+                    {
+                        featuredRoommates.map(fRoommate => <FeaturedRoommates key={fRoommate._id} fRoommate={fRoommate}></FeaturedRoommates>)
+                    }
+                </div>
             </div>
-            <div className='mt-20'>
+            <div className=''>
                 <HowItWorks></HowItWorks>
             </div>
             <div className='relative min-h-[500px] my-32'>

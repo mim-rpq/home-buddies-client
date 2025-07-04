@@ -8,7 +8,7 @@ const BrowseListing = () => {
     const roommatesData = useLoaderData();
 
     return (
-        <div className="max-w-7xl px-20 mx-auto p-6">
+        <div className="max-w-7xl px-20 mx-auto my-32 p-6">
             <h2 className="text-3xl font-bold mb-6 text-primary">Browse All Roommate Listings</h2>
 
             

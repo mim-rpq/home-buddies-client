@@ -36,7 +36,7 @@ const Navbar = () => {
             <NavLink className={({ isActive }) => `${isScrolled ? "text-primary" : "text-white"} ${isActive ? "rounded-none text-primary border-b-2 pb-2" : "hover:border-b-2 pb-2 border-base-200 "}`} to='/'>Home</NavLink>
         </li>
         <li className='mr-4'>
-            <NavLink className={({ isActive }) => `${isScrolled ? "text-primary" : "text-white"} ${isActive ? "rounded-none text-primary border-b-2 pb-2" : "hover:border-b-2 pb-2 border-base-200 "}`} to='/addToFindRoommates'>Add to Find Roommate</NavLink>
+            <NavLink className={({ isActive }) => `${isScrolled ? "text-primary" : "text-white"} ${isActive ? "rounded-none text-primary border-b-2 pb-2" : "hover:border-b-2 pb-2 border-base-200 "} `} to='/addToFindRoommates'>Add to Find Roommate</NavLink>
         </li>
         <li className='mr-4'>
             <NavLink className={({ isActive }) => `${isScrolled ? "text-primary" : "text-white"} ${isActive ? "rounded-none text-primary border-b-2 pb-2" : "hover:border-b-2 pb-2 border-base-200 "}`} to='/browseListing'>Browse Listing</NavLink>
@@ -62,7 +62,7 @@ const Navbar = () => {
                         </ul>
                     </div>
                     <div>
-                        <h1 className='font-black text-2xl text-primary lg:text-4xl pb-2 lg:mr-8 '>Home Buddies</h1>
+                        <h1 className={`font-black text-2xl text-primary lg:text-4xl pb-2 lg:mr-8  ${!isScrolled && isHome ?"bg-gradient-to-r from-white to-primary  bg-clip-text text-transparent":""} `}>Home Buddies</h1>
                     </div>
                     <div className=" hidden lg:flex">
                         <ul className=" flex  gap-4 items-center ">

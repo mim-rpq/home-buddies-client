@@ -3,6 +3,7 @@ import banner1 from '../assets/listening-music.jpg'
 import banner2 from '../assets/dorm-conversations.png'
 import banner3 from '../assets/look-code.jpg'
 import { IoIosSearch } from 'react-icons/io';
+import { Typewriter } from 'react-simple-typewriter';
 
 const Banner = () => {
 
@@ -11,7 +12,21 @@ const Banner = () => {
             <div id="slide1" className="carousel-item relative w-full">
                 <img src={banner1} className="w-full object-cover brightness-70" />
                 <div className="absolute top-1/3  text-white text-center w-full space-y-3  bg-opacity-40 p-6 rounded-xl">
-                    <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold">Connecting You with <span className='text-base-300'> Compatible <br /> Roommates</span> Easily</h2>
+                    <h2 className='text-blue-200 text-3xl md:text-4xl lg:text-5xl font-bold text-center'>Connecting You with Compatible Roommates</h2>
+                    <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold">
+                        <Typewriter
+                            words={[
+                                'Find Your Perfect Roommate Match',
+                                'Smart, Verified, Stress-Free Living',
+                            ]}
+                            loop={true}
+                            cursor
+                            cursorStyle="|"
+                            typeSpeed={60}
+                            deleteSpeed={40}
+                            delaySpeed={1500}
+                        />
+                    </h2>
                     <p className="text-sm md:text-lg">Easily connect with verified, like-minded roommates based on your preferences, habits, <br /> and living style — safe, simple, and stress-free.</p>
 
                     <div className="flex relative justify-center">

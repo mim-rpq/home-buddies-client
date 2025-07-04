@@ -58,9 +58,10 @@ const MyListings = () => {
     return (
         <div
 
-            className="p-10 py-20 ">
+            className="p-10 py-20 my-32 ">
+                  <h2 className="text-3xl font-bold  text-center mb-8 text-primary">My Listings</h2>
             <div className='max-w-7xl mx-auto bg-blue-50 p-8 rounded-md shadow-2xl'>
-                <h2 className="text-3xl font-bold  text-center mb-8">My Listings</h2>
+              
                 <table className="w-full table-auto border-collapse border border-gray-300">
                     <thead>
                         <tr className="bg-primary text-white">
