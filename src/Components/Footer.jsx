@@ -40,7 +40,7 @@ const Footer = () => {
             </div>
 
             <div className="text-center text-gray-400 text-sm mt-8">
-                &copy; {new Date().getFullYear()} Roommate Finder. All rights reserved.
+                &copy; {new Date().getFullYear()} HomeBuddies. All rights reserved.
             </div>
         </footer>
     );

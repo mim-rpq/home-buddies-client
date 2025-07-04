@@ -24,6 +24,7 @@ const Navbar = () => {
         const handleScroll = () => {
             setIsScrolled(window.scrollY > 50)
         };
+         handleScroll();
 
         window.addEventListener('scroll', handleScroll);
         return () => { window.removeEventListener('scroll', handleScroll) }
@@ -32,23 +33,23 @@ const Navbar = () => {
     const links = <>
 
         <li className='mr-4'>
-            <NavLink className={({ isActive }) => `${isScrolled ? "" : "text-primary"} ${isActive ? "rounded-none text-primary border-b-2 pb-2" : "hover:border-b-2 pb-2 border-base-200 text-black"}`} to='/'>Home</NavLink>
+            <NavLink className={({ isActive }) => `${isScrolled ? "text-primary" : "text-white"} ${isActive ? "rounded-none text-primary border-b-2 pb-2" : "hover:border-b-2 pb-2 border-base-200 "}`} to='/'>Home</NavLink>
         </li>
         <li className='mr-4'>
-            <NavLink className={({ isActive }) => `${isScrolled ? "" : "text-primary"} ${isActive ? "rounded-none text-primary border-b-2 pb-2" : "hover:border-b-2 pb-2 border-base-200 text-black"}`} to='/addToFindRoommates'>Add to Find Roommate</NavLink>
+            <NavLink className={({ isActive }) => `${isScrolled ? "text-primary" : "text-white"} ${isActive ? "rounded-none text-primary border-b-2 pb-2" : "hover:border-b-2 pb-2 border-base-200 "}`} to='/addToFindRoommates'>Add to Find Roommate</NavLink>
         </li>
         <li className='mr-4'>
-            <NavLink className={({ isActive }) => `${isScrolled ? "" : "text-primary"} ${isActive ? "rounded-none text-primary border-b-2 pb-2" : "hover:border-b-2 pb-2 border-base-200 text-black"}`} to='/browseListing'>Browse Listing</NavLink>
+            <NavLink className={({ isActive }) => `${isScrolled ? "text-primary" : "text-white"} ${isActive ? "rounded-none text-primary border-b-2 pb-2" : "hover:border-b-2 pb-2 border-base-200 "}`} to='/browseListing'>Browse Listing</NavLink>
         </li>
         <li className='mr-4'>
-            <NavLink className={({ isActive }) => `${isScrolled ? "" : "text-primary"} ${isActive ? "rounded-none text-primary border-b-2 pb-2" : "hover:border-b-2 border-base-200 pb-2 text-black"}`} to='/MyListing'>My Listing</NavLink>
+            <NavLink className={({ isActive }) => `${isScrolled ? "text-primary" : "text-white"} ${isActive ? "rounded-none text-primary border-b-2 pb-2" : "hover:border-b-2 border-base-200 pb-2 "}`} to='/MyListing'>My Listing</NavLink>
         </li>
 
 
     </>
     return (
         <div className=''>
-            <div className={`navbar h-[100px] transition-all duration-300 z-50 ${!isScrolled && isHome ? "fixed top-0 bg-transparent" : "fixed top-0 backdrop-blur-md bg-blue-100/70 shadow-md"} `}>
+            <div className={`navbar h-[100px] transition-all duration-300 z-50 ${!isScrolled && isHome ? "absolute   top-0 bg-transparent" : "fixed top-0  backdrop-blur-md backdrop-saturate-150 bg-blue-100/70  shadow-md"} `}>
                 <div className=" flex items-center md:gap-6 w-full">
                     <div className="dropdown">
                         <div tabIndex={0} role="button" className="btn btn-ghost px-1 lg:hidden">

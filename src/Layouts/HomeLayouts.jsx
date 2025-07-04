@@ -6,10 +6,10 @@ import Footer from '../Components/Footer';
 const HomeLayouts = () => {
     return (
         <div>
-            <header>
+            <header className=''>
                 <Header></Header>
             </header>
-            <main className='min-h-[calc(100vh-380px)]  lg:mt-24  '>
+            <main className='min-h-[calc(100vh-380px)]   '>
                 <Outlet></Outlet>
             </main>
             <footer>
