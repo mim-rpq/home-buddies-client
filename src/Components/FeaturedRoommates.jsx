@@ -3,6 +3,8 @@ import { FaMapMarkerAlt, FaUser } from "react-icons/fa";
 import { Link } from 'react-router';
 
 const FeaturedRoommates = ({ fRoommate }) => {
+
+
     const {
         _id,
         title,
@@ -12,6 +14,7 @@ const FeaturedRoommates = ({ fRoommate }) => {
         availability,
         userName
     } = fRoommate;
+
 
     return (
         <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-2xl hover:shadow-md transition-all">
