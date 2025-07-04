@@ -97,7 +97,7 @@ const Login = () => {
     if (userLoading) return <Spinner />;
     return (
         <>
-            <div className='flex justify-center min-h-screen items-center'>
+            <div className='flex justify-center min-h-screen my-12 md:my-20 lg:my-0 items-center'>
                 <div className=" bg-opacity-10 backdrop-blur-md border border-white border-opacity-30 rounded-lg  p-2 w-full max-w-sm shadow-2xl ">
 
                     <h2 className='text-3xl font-bold text-center py-5 text-white'>Login your account</h2>

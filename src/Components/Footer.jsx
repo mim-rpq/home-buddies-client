@@ -4,7 +4,7 @@ import { FaFacebook, FaTwitter, FaInstagram, FaLinkedin } from 'react-icons/fa';
 
 const Footer = () => {
     return (
-        <footer className="bg-gray-900 text-white py-10 mt-16 ">
+        <footer className="bg-gray-900 p-5  text-white py-10 mt-16 ">
             <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
                 <div>
                     <h1 className='font-black text-2xl text-primary lg:text-4xl pb-2 lg:mr-8'>HomeBuddies</h1>

@@ -44,7 +44,7 @@ const FeaturedRoommates = ({ fRoommate }) => {
             
             <div className="mt-4">
                 <Link to={`/roommates/${_id}`}>
-                    <button className="w-full cursor-pointer bg-gradient-to-r from-primary to-blue-300 text-white py-2 rounded-lg text-sm font-semibold hover:bg-base-200 transition">
+                    <button className="w-full hover:-translate-y-1  cursor-pointer bg-gradient-to-r from-primary to-blue-300 text-white py-2 rounded-lg text-sm font-semibold hover:bg-base-200 transition">
                         View More
                     </button>
                 </Link>

@@ -32,15 +32,15 @@ const Count = () => {
     }, [inView])
     return (
         <div ref={inViewRef} className=''>
-            <div className=' h-[500px] flex flex-col  justify-center items-stretch'>
-                <div className='text-center mb-20 text-white'>
+            <div className=' md:h-[500px]  flex flex-col py-4  justify-center items-stretch'>
+                <div className='text-center mb-7 md:mb-20 text-white'>
                     <h2 className="text-4xl font-bold ">Why People Trust HomeBuddies </h2>
                 </div>
-                <div className='flex justify-around items-center'>
+                <div className=' grid grid-cols-2 gap-4 md:gap-0 md:grid-cols-4'>
                     {stats.map((item, index) => (
-                        <div key={index} className="  space-y-2 xl:w-[300px] text-center border-r-4 text-white border-gray-400">
-                            <img src={item.img} alt={item.label} className="mx-auto h-[100px] w-[100px]" />
-                            <h1 className="text-5xl font-bold">
+                        <div key={index} className="  space-y-2 xl:w-[300px] text-center md:border-r-4 text-white border-gray-400">
+                            <img src={item.img} alt={item.label} className="mx-auto h-11 w-11 md:h-[100px] md:w-[100px]" />
+                            <h1 className="text-2xl lg:text-5xl font-bold">
                                 {startCount ? (
                                     <CountUp end={item.count} duration={3} />
                                 ) : (

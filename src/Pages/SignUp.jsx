@@ -86,7 +86,7 @@ const SignUp = () => {
     if (userLoading) return <Spinner />;
     return (
         <>
-            <div className='flex justify-center my-16   min-h-screen items-center'>
+            <div className='flex justify-center my-16 px-4   min-h-screen items-center'>
                 <div className=" bg-opacity-10 backdrop-blur-md border border-white border-opacity-30 rounded-lg  p-2 w-full max-w-md shadow-2xl ">
 
                     <h2 className='md:text-3xl font-bold text-center py-3 text-white'>Register now!</h2>
