@@ -2,6 +2,7 @@ import React, { use } from 'react';
 import friendsPic from "../assets/bg-ppp3.jpg";
 import { AuthContext } from '../Provider/AuthProvider';
 import { useLoaderData } from 'react-router';
+import Swal from 'sweetalert2';
 
 const UpdateListing = () => {
 
@@ -17,15 +18,46 @@ const UpdateListing = () => {
         contactSocial,
         contactTime,
         description,
-       } = useLoaderData();
+    } = useLoaderData();
 
     const { user } = use(AuthContext)
     const handleUpdateListing = (e) => {
         e.preventDefault()
 
-       
+        const form = e.target;
+        const formData = new FormData(form);
+        const updatedListingData = Object.fromEntries(formData.entries())
 
-     
+        fetch(`http://localhost:8000/roommates/${_id}`, {
+            method: 'PUT',
+            headers: {
+                'content-type': 'application/json'
+            },
+            body: JSON.stringify(updatedListingData)
+        })
+            .then(res => res.json())
+            .then(data => {
+                if (data.modifiedCount) {
+
+                    Swal.fire({
+                        position: "center",
+                        icon: "success",
+                        title: "Roommate listing updated successfully!",
+                        showConfirmButton: false,
+                        timer: 1500
+                    });
+
+
+                   
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'No changes made!',
+                        text: 'Please modify at least one field before submitting.',
+                    });
+                }
+
+            })
     }
     return (
         <div className='bg-red-50'>
@@ -55,7 +87,7 @@ const UpdateListing = () => {
                         </div>
                         <div>
                             <label className="block my-3">Room Type</label>
-                            <select name="roomType"  className="w-full border border-white text-gray-400 p-3 rounded-md" required defaultValue={roomType}>
+                            <select name="roomType" className="w-full border border-white text-gray-400 p-3 rounded-md" required defaultValue={roomType}>
                                 <option value="" disabled hidden>Select</option>
                                 <option value="single">Single</option>
                                 <option value="shared">Shared</option>
