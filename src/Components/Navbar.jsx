@@ -48,7 +48,7 @@ const Navbar = () => {
     </>
     return (
         <div className=''>
-            <div className={`navbar h-[100px] transition-all duration-300 z-50 ${!isScrolled && isHome ? "fixed top-0 bg-white" : "fixed top-0 backdrop-blur-md bg-blue-100/70 shadow-md"} `}>
+            <div className={`navbar h-[100px] transition-all duration-300 z-50 ${!isScrolled && isHome ? "fixed top-0 bg-transparent" : "fixed top-0 backdrop-blur-md bg-blue-100/70 shadow-md"} `}>
                 <div className=" flex items-center md:gap-6 w-full">
                     <div className="dropdown">
                         <div tabIndex={0} role="button" className="btn btn-ghost px-1 lg:hidden">

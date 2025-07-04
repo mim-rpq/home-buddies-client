@@ -1,5 +1,5 @@
 import React, { use } from 'react';
-import friendsPic from "../assets/bg-ppp3.jpg";
+import friendsPic from "../assets/3428.jpg";
 import { AuthContext } from '../Provider/AuthProvider';
 import { useLoaderData } from 'react-router';
 import Swal from 'sweetalert2';

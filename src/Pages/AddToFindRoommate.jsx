@@ -50,7 +50,7 @@ const AddToFindRoommate = () => {
             <div className="flex relative justify-center min-h-screen items-center bg-cover bg-center py-16"
                 style={{ backgroundImage: `url(${friendsPic})` }}>
                 <div className="absolute inset-0 z-0" style={{ backgroundColor: 'rgba(0, 0, 0, 0.3)' }}></div>
-                <div className="bg-opacity-10 py-12 backdrop-blur-2xl border z-10 border-white  rounded-lg p-6 w-full max-w-4xl shadow-2xl">
+                <div className="bg-opacity-10 py-12 backdrop-blur-2xl border z-10 border-white  rounded-lg p-6 w-full max-w-3xl shadow-2xl">
 
                     <h2 className="text-2xl lg:text-4xl font-bold text-center py-5 text-white">Add Roommate Listing</h2>
 
