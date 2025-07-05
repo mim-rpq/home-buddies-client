@@ -16,7 +16,7 @@ const RoommateTable = ({ roommate }) => {
   return (
     <tr className="hover:bg-gray-50 transition duration-150 ">
       <td className="p-1 lg:p-3 lg:pl-6 border border-gray-200 text-sm font-semibold  lg:w-96 w-64 pl-2 ">{title}</td>
-      <td className="p-1 hidden md:block lg:p-3 border border-gray-200 text-sm">{location} </td>
+      <td className="p-1 lg:p-3 border border-gray-200 text-sm">{location} </td>
       <td className="p-1 lg:p-3 border border-gray-200 text-sm">{rentAmount} BDT</td>
       <td className="p-1 lg:p-3 border border-gray-200 text-sm capitalize ">{roomType}</td>
       <td className="p-1 lg:p-3 border border-gray-200 text-sm capitalize "><span className={availability === 'available' ? 'text-green-600' : 'text-gray-500'}>{availability}</span></td>

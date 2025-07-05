@@ -11,7 +11,7 @@ const Home = () => {
     const featuredRoommates = useLoaderData()
     // console.log(featuredRoommates);
     return (
-        <div>
+        <div id='home'>
             <Banner></Banner>
             <div className='py-20 bg-gray-100 '>
                 <h2 className='text-primary text-center text-2xl mb-6 md:mb-16 font-bold md:text-4xl'>Featured Roommate</h2>
