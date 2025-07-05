@@ -1,12 +1,40 @@
-# React + Vite
+#  HomeBuddies - Find Your Perfect Roommate
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Live Site  [Visit HomeBuddies](https://your-live-site-url.com)
 
-Currently, two official plugins are available:
+HomeBuddies is a modern web platform designed to help users easily find compatible roommates and manage listings, all with a sleek UI and smooth user experience.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Authentication & Protected Routes**  
+  Secure login and signup using Firebase Authentication. Only authenticated users can add, update, or view personal listings.
+
+- **Roommate Listings with CRUD**  
+  Users can add, update, delete, and browse roommate ads. Listings contain essential details like location, preferences, rent, and more.
+
+- **Dark Mode (Home Page Only)**  
+  Unique feature where the theme toggles to dark only on the home page, keeping other routes light for focus and clarity.
+
+- **Like System**  
+  Visitors can "like" roommates from the detailed view page, making it easy to save favorites.
+
+-  **Interactive & Animated UI**  
+  Enhanced with animations using Lottie and Framer Motion, along with count-up stats, smooth transitions, and responsive design.
+
+---
+
+##  Tech Stack
+
+- **Frontend**: React, Tailwind CSS, DaisyUI, React Router
+- **Backend**: JSON Server / REST API
+- **Auth**: Firebase
+- **Animations**: Lottie, Framer Motion, React CountUp
+- **Icons**: React Icons
+- **Notifications**: React Toastify, SweetAlert2
+
+---
+
+##  Project Structure
+
