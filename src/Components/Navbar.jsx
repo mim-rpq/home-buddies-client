@@ -49,11 +49,11 @@ const Navbar = () => {
 
     </>
     return (
-        <div className='relative'>
+        <div className=''>
             <div className={`navbar h-[100px] transition-all duration-300 z-50 ${!isScrolled && isHome ? "absolute   top-0 bg-transparent" : "fixed top-0  backdrop-blur-md backdrop-saturate-150 bg-blue-100/70  shadow-md"} `}>
-                <div className=" flex items-center md:gap-6 w-full">
+                <div className=" flex items-center md:gap-6 lg:w-full">
                     <div className="dropdown">
-                        <div tabIndex={0} role="button" className=" px-1 lg:hidden">
+                        <div tabIndex={0} role="button" className=" px-1  lg:hidden">
                             <svg xmlns="http://www.w3.org/2000/svg" className="h-5 text-primary w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h8m-8 6h16" /> </svg>
                         </div>
                         <ul
@@ -72,9 +72,9 @@ const Navbar = () => {
                     </div>
                 </div>
 
-                <div className=" flex md:w-xl w-2/5 mr-2  justify-end gap-2 items-center md:px-5">
+                <div className=" flex md:w-xl w-1/2 lg:w-2/5 mr-2  justify-end gap-2 items-center md:px-5">
 
-                    <div className='hidden lg:block'>
+                    <div className=''>
                         <ThemeToggle></ThemeToggle>
                     </div>
                     {userLoading ? null : user ? (
@@ -107,9 +107,8 @@ const Navbar = () => {
 
 
             </div>
-            <div className=' absolute lg:hidden -top-16 right-1/2 z-50'>
-                <ThemeToggle></ThemeToggle>
-            </div>
+        
+          
         </div>
     );
 };

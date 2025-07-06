@@ -21,7 +21,7 @@ const router = createBrowserRouter([
             {
                 index: true,
                 Component: Home,
-                loader: () => fetch('http://localhost:8000/roommates'),
+                loader: () => fetch('https://home-buddies-server.vercel.app/roommates'),
                 hydrateFallbackElement: <Spinner></Spinner>
 
 
@@ -35,7 +35,7 @@ const router = createBrowserRouter([
             },
             {
                 path: '/browseListing',
-                loader: () => fetch('http://localhost:8000/roommates/all'),
+                loader: () => fetch('https://home-buddies-server.vercel.app/roommates/all'),
                 hydrateFallbackElement: <Spinner></Spinner>,
                 element: <BrowseListing></BrowseListing>
 
@@ -49,7 +49,7 @@ const router = createBrowserRouter([
 
             {
                 path: "/roommates/:id",
-                loader: ({ params }) => fetch(`http://localhost:8000/roommates/${params.id}`),
+                loader: ({ params }) => fetch(`https://home-buddies-server.vercel.app/roommates/${params.id}`),
                 hydrateFallbackElement: <Spinner></Spinner>,
                 element: <PrivateRoute>
                     <RoommatesDetails></RoommatesDetails>
@@ -59,7 +59,8 @@ const router = createBrowserRouter([
             {
                 path: '/updateListing/:id',
                 element: <UpdateListing></UpdateListing>,
-                loader:({params})=> fetch(`http://localhost:8000/roommates/${params.id}`)
+                loader:({params})=> fetch(`https://home-buddies-server.vercel.app/roommates/${params.id}`),
+                hydrateFallbackElement:<Spinner></Spinner>
             }
         ]
     },

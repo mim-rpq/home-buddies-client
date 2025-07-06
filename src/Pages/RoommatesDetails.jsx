@@ -46,7 +46,7 @@ const RoommatesDetails = () => {
         setLikeCount(newLikeCount);
         setShowPhone(true);
 
-        fetch(`http://localhost:8000/roommates/like/${_id}`, {
+        fetch(`https://home-buddies-server.vercel.app/roommates/like/${_id}`, {
             method: "PATCH",
             headers: { 'content-Type': 'application/json' },
             body: JSON.stringify({ likeCount: newLikeCount })

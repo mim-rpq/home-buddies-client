@@ -1,6 +1,6 @@
 #  HomeBuddies - Find Your Perfect Roommate
 
-Live Site  [Visit HomeBuddies](https://your-live-site-url.com)
+Live Site  [Visit HomeBuddies](https://home-buddies-client.web.app)
 
 HomeBuddies is a modern web platform designed to help users easily find compatible roommates and manage listings, all with a sleek UI and smooth user experience.
 

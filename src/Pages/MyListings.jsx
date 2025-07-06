@@ -14,7 +14,7 @@ const MyListings = () => {
     useEffect(() => {
 
         if (user?.email) {
-            fetch(`http://localhost:8000/roommates/user?email=${user.email}`)
+            fetch(`https://home-buddies-server.vercel.app/roommates/user?email=${user.email}`)
                 .then(res => res.json())
                 .then(data => setMyListings(data))
         }
@@ -33,7 +33,7 @@ const MyListings = () => {
             if (result.isConfirmed) {
 
 
-                fetch(`http://localhost:8000/roommates/${_id}`, {
+                fetch(`https://home-buddies-server.vercel.app/roommates/${_id}`, {
                     method: 'DELETE'
                 })
                     .then(res => res.json())

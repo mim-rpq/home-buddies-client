@@ -28,7 +28,7 @@ const UpdateListing = () => {
         const formData = new FormData(form);
         const updatedListingData = Object.fromEntries(formData.entries())
 
-        fetch(`http://localhost:8000/roommates/${_id}`, {
+        fetch(`https://home-buddies-server.vercel.app/roommates/${_id}`, {
             method: 'PUT',
             headers: {
                 'content-type': 'application/json'

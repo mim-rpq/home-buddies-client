@@ -12,6 +12,14 @@
   --color-base-200:#264E4F;
   --color-base-300:#B3DDDD;
 }
+@plugin "daisyui/theme" {
+  name: "dark";
+  default: false;
+  --color-primary: #3F7879;
+  --color-secondary:#EDE385;
+  --color-base-200:#264E4F;
+  --color-base-300:#B3DDDD;
+}
 
 
 
