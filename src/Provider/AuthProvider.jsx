@@ -13,10 +13,11 @@ const AuthProvider = ({children}) => {
 
     const [user, setUser] = useState(null);
     const [userLoading , setUserLoading] = useState(true)
-    const provider = new GoogleAuthProvider
+    const provider = new GoogleAuthProvider()
 
 
     const signUpWithGoogle =()=>{
+       setUserLoading(true)
         return signInWithPopup(auth , provider)
     }
     const createUser = (email, password)=>{
@@ -28,9 +29,11 @@ const AuthProvider = ({children}) => {
     const signIn =(email, password)=>{
         setUserLoading(true)
         return signInWithEmailAndPassword(auth, email, password)
+        .finally(() => setUserLoading(false));
     }
 
     const logOut = () =>{
+        setUserLoading(true)
         return signOut(auth);
     }
 

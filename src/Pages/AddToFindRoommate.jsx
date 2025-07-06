@@ -19,7 +19,7 @@ const AddToFindRoommate = () => {
         const newRoommate = Object.fromEntries(formData.entries());
         // console.log("Submitted Data:", newRoommate);
 
-        fetch('http://localhost:8000/roommates', {
+        fetch('https://home-buddies-server.vercel.app/roommates', {
             method: 'POST',
             headers: {
                 'content-type': 'application/json'
